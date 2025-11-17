@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atalhos - IT Soluções Inteligentes</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Cores personalizadas baseadas no logotipo */
+        :root {
+            --color-primary: #1e90ff; /* Azul vibrante do 't' */
+            --color-accent: #ffa500; /* Laranja/Amarelo do 'i' */
+            --color-text-light: #ffffff;
+            --color-background-gray: #f0f0f0; /* Fundo cinza claro */
+            --color-dark-text: #333333; /* Para textos em fundos claros */
+        }
+
+        /* Configurações do Tailwind para usar as variáveis CSS */
+        .bg-primary { background-color: var(--color-primary); }
+        .text-primary { color: var(--color-primary); }
+        .border-primary { border-color: var(--color-primary); }
+        
+        .bg-accent { background-color: var(--color-accent); }
+        .text-accent { color: var(--color-accent); }
+        .border-accent { border-color: var(--color-accent); }
+
+        .text-light { color: var(--color-text-light); }
+        .bg-background-gray { background-color: var(--color-background-gray); }
+        .text-dark { color: var(--color-dark-text); }
+
+        /* Estilos adicionais para o card de link */
+        .link-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            min-height: 80px; /* Garante altura mínima para alinhamento em grids */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Estilo para garantir que o contêiner de links possa ser filtrado */
+        .filterable-section {
+            display: contents; /* Permite que os filhos sejam dispostos no grid principal */
+        }
+        
+        /* Estilo para ocultar links não correspondentes à busca */
+        .hidden-by-filter {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-background-gray min-h-screen flex items-center justify-center py-10 px-4">
+    <div class="w-full max-w-5xl bg-white rounded-lg shadow-xl p-8 md:p-12">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-dark mb-4">
+                <span class="text-primary">IT</span> <span class="text-accent">Soluções Inteligentes</span>
+            </h1>
+            <p class="text-lg text-gray-600">Seu hub central para todos os links importantes da empresa.</p>
+        </header>
+
+        <div class="mb-10">
+            <input type="text" id="searchInput" placeholder="Buscar por link, sistema ou manual..." 
+                   class="w-full p-4 border-2 border-primary rounded-lg shadow-inner text-lg focus:outline-none focus:border-accent transition duration-200"
+                   onkeyup="filterLinks()">
+        </div>
+
+        <section class="mb-10 filterable-section" id="internal-systems">
+            <h2 class="text-2xl font-bold text-dark mb-6 border-b-2 border-primary pb-2 data-search-term">Links de Sistemas Internos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="https://it-solucoes.com/pontoweb/(S(efrzpbu0aa3fyqxcmvp15byf))/default.aspx" target="_blank" class="link-card block bg-primary text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Ponto Web Acesso Sistema Ponto">
+                    <p class="font-semibold text-xl">Ponto Web (Acesso Principal)</p>
+                </a>
+                <a href="https://app.it-solucoes.inf.br/patrimonio/" target="_blank" class="link-card block bg-primary text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Patrimônio">
+                    <p class="font-semibold text-xl">Patrimônio</p>
+                </a>
+                <a href="https://app.it-solucoes.inf.br/e-protocolo/" target="_blank" class="link-card block bg-primary text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="E-Protocolo Protocolo Eletrônico">
+                    <p class="font-semibold text-xl">E-Protocolo</p>
+                </a>
+                <a href="https://l3tecnologia.app.br/solicit/login.php" target="_blank" class="link-card block bg-primary text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Solicitações L3">
+                    <p class="font-semibold text-xl">Solicitações (L3)</p>
+                </a>
+                <a href="https://l3tecnologia.app.br/ouvidoriadigital/login.php" target="_blank" class="link-card block bg-primary text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Ouvidoria Digital L3">
+                    <p class="font-semibold text-xl">Ouvidoria Digital (L3)</p>
+                </a>
+                <a href="https://cloud.it-solucoes.inf.br/transparenciamunicipal/acessopainel.aspx" target="_blank" class="link-card block bg-primary text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Transparência Municipal Painel">
+                    <p class="font-semibold text-xl">Transparência Municipal (Painel)</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="mb-10 filterable-section" id="ponto-support">
+            <h2 class="text-2xl font-bold text-dark mb-6 border-b-2 border-primary pb-2 data-search-term">Suporte Ponto Eletrônico</h2>
+            
+            <h3 class="text-xl font-semibold text-primary mb-4 mt-6">Acesso e Manuais</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <a href="https://app.it-solucoes.inf.br/Pontoweb" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Acesso Sistema Pontoweb">
+                    <p class="font-semibold text-lg">Acesso ao Sistema Pontoweb</p>
+                </a>
+                <a href="manuais/manual_pontoweb.pdf" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Manual Sistema PontoWeb PDF Download">
+                    <p class="font-semibold text-lg">Manual de Acesso (PDF)</p>
+                </a>
+                <a href="https://it-solucoes.com/pontoMobile/(S(ktv5hk4lkopjcsffyzfoghyd))/mobileLogin.aspx?ReturnUrl=%2fpontomobile" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Ponto Mobile Acesso">
+                    <p class="font-semibold text-lg">Acesso ao Ponto Mobile</p>
+                </a>
+                 <a href="https://drive.google.com/file/d/1rLDm_5zsFPWOFUaqnvqZshOjyfA0yvay/view?usp=share_link" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Como bater o ponto Mobile Video">
+                    <p class="font-semibold text-lg">Ponto Mobile (Como Bater)</p>
+                </a>
+            </div>
+
+            <h3 class="text-xl font-semibold text-primary mb-4 mt-6">Tutoriais em Vídeo (Sistema)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <a href="https://www.loom.com/share/cfe41330fa3d4cc399db923d1365f568?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Cadastrar Setor Carga Horária Video">
+                    <p class="font-semibold text-lg">Cadastrar Setor e Carga Horária</p>
+                </a>
+                <a href="https://www.loom.com/share/192c78cac6c044a28bae59b30fcdabc1?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Cadastrar Novo Funcionário Video">
+                    <p class="font-semibold text-lg">Cadastrar Novo Funcionário</p>
+                </a>
+                <a href="https://www.loom.com/share/c4fb622735614d7cb0bf1648b643185b?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Cadastrar Justificativa Video">
+                    <p class="font-semibold text-lg">Cadastrar Justificativa</p>
+                </a>
+                <a href="https://www.loom.com/share/98c265c3f4b349f99d9d24aefadef981?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Cadastro Descarte Batida Manual Video">
+                    <p class="font-semibold text-lg">Cadastro e Descarte Batida Manual</p>
+                </a>
+                <a href="https://www.loom.com/share/078628f3f47546d69793f5ec72cebf60?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Importação Dados Sistema Video">
+                    <p class="font-semibold text-lg">Importação de Dados no Sistema</p>
+                </a>
+                 <a href="https://www.loom.com/share/96510517e10840aa953d72e8eaf64bf8" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Importação Dados Sistema Video 2">
+                    <p class="font-semibold text-lg">Importação de Dados (Vídeo 2)</p>
+                </a>
+                <a href="https://www.loom.com/share/1341021be4534c09beea960f88b0212a?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Processamento Dados Sistema Video">
+                    <p class="font-semibold text-lg">Processamento de Dados</p>
+                </a>
+                <a href="https://www.loom.com/share/7c4771b1a115427ca412030eba19edf5?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gerar Cartão Final Ponto Video">
+                    <p class="font-semibold text-lg">Gerar Cartão Final de Ponto</p>
+                </a>
+                <a href="https://www.loom.com/share/616c2d97c968492dac102d2a30ad8828" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gerar Imprimir Cartões de Ponto Video 2">
+                    <p class="font-semibold text-lg">Gerar e Imprimir Cartões</p>
+                </a>
+                <a href="https://www.loom.com/share/3ab929eb5b14425581613559d5f3ddb7" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Reimpressão Cartões Ponto Edição Video">
+                    <p class="font-semibold text-lg">Reimpressão Cartões (Pós-Edição)</p>
+                </a>
+                <a href="https://www.loom.com/share/bcfad3f2055d4d5b8593c7331e4991fc?sharedAppSource=personal_library" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Reverter Consolidação Dados Video">
+                    <p class="font-semibold text-lg">Reverter Consolidação de Dados</p>
+                </a>
+                <a href="https://www.loom.com/share/3a6cb82d22cb4f858248c6126edf9c6c" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Solicitar Justificativa Ponto Video">
+                    <p class="font-semibold text-lg">Como Solicitar Justificativa</p>
+                </a>
+                <a href="https://www.loom.com/share/e3ef4ef8cf044e598b12145c8f42c312" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Justificativa Diarista Video">
+                    <p class="font-semibold text-lg">Justificativa Diarista</p>
+                </a>
+                <a href="https://www.loom.com/share/cb6654b7c1ca4150b495765818b9e7a5" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Justificar Plantão Atestado Declaração Video">
+                    <p class="font-semibold text-lg">Justificar Plantão (Atestados, etc.)</p>
+                </a>
+                <a href="https://www.loom.com/share/e8dcb054081a45649207941aee791061" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Cadastrar Notícia Video">
+                    <p class="font-semibold text-lg">Cadastrar Notícia</p>
+                </a>
+            </div>
+
+            <h3 class="text-xl font-semibold text-primary mb-4 mt-6">Relógio Modelo RE1032</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <a href="https://drive.google.com/file/d/1V30kHSpG4e1_QT3kC67tEbnlt97WICoJ/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="RE1032 Cadastrar ID">
+                    <p class="font-semibold text-lg">Cadastrar ID</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1tEMcHjDY5HvQF2J37l2469hJiR3Hz2kK/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="RE1032 Cadastrar Funcionário Sem ID">
+                    <p class="font-semibold text-lg">Cadastrar Funcionário sem ID</p>
+                </a>
+                <a href="https://drive.google.com/file/d/14YSkxgio1ohKZVxVKY5z5Ov87XY7V2S0/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="RE1032 Excluir Funcionário">
+                    <p class="font-semibold text-lg">Excluir Funcionário</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1lWWXyi-1fqlKUobnnTbJR9GjUvmtL4zt/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="RE1032 Exportar Batidas">
+                    <p class="font-semibold text-lg">Exportar Batidas</p>
+                </a>
+            </div>
+
+            <h3 class="text-xl font-semibold text-primary mb-4 mt-6">Relógio Biométrico Facial C108UF</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <a href="https://drive.google.com/file/d/15qL_8kiqQJfgDH2OTQQiK3sr76brWWdu/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UF Cadastro Biometria Facial Func. Já Reg.">
+                    <p class="font-semibold text-lg">Cad. Biometria Facial (Já Reg.)</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1WSihDjZiy8xc83T7tn50dHuTlQOgd0lm/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UF Cadastro Biometria Facial">
+                    <p class="font-semibold text-lg">Cadastrar Biometria Facial</p>
+                </a>
+                <a href="https://drive.google.com/file/d/14b2--VpNV7ZOQT2w1uqH6cmaOGqU8FMs/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UF Cadastro Dedo Biometria">
+                    <p class="font-semibold text-lg">Cadastrar Biometria Dedo</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1d8PnZetKPm-vhdKYZ5H8HLRRy4AnhbQm/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UF Exportar Batidas">
+                    <p class="font-semibold text-lg">Exportar Batidas</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1OKgwySTiS9tABXit_KrlpY9F3MZyeGGT/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UF Cadastro ID">
+                    <p class="font-semibold text-lg">Cadastrar ID</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1LRx0pHUN_2x1ZcK2WUswLs4dH2ayAJDD/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UF Excluindo Cadastro">
+                    <p class="font-semibold text-lg">Excluir Cadastro</p>
+                </a>
+            </div>
+
+            <h3 class="text-xl font-semibold text-primary mb-4 mt-6">Relógio Biométrico C108UR (Modelo Antigo)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <a href="https://drive.google.com/file/d/1uEjojAqVsosThAJZtvfVf09wG81T-P3o/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UR Cadastrando Funcionário Antigo">
+                    <p class="font-semibold text-lg">Cadastrando Funcionário</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1iptCGD9AF7Hfsg7Z5s9e3mcMfjkEWF-d/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UR Exportando Batidas Antigo">
+                    <p class="font-semibold text-lg">Exportando Batidas</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1LSYq2t3kjpVEzWTV91SCV91ybOTkk5tF/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UR Exportando Informações Antigo">
+                    <p class="font-semibold text-lg">Exportando Informações</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1V2Dr36EzRbXNAGydvVhzrfkkVjH2pPY-/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="C108UR Cadastrando Biometria Antigo">
+                    <p class="font-semibold text-lg">Cadastrando Biometria</p>
+                </a>
+            </div>
+
+            <h3 class="text-xl font-semibold text-primary mb-4 mt-6">Relógios KP1028 e MK600</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <a href="https://drive.google.com/file/d/1bSEXSluNKnn3dgGjD3EaB8cUcSEeCo_L/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="KP1028 Cadastrando Novo Funcionário">
+                    <p class="font-semibold text-lg">KP1028 - Cad. Novo Funcionário</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1x1y7i9b_g1C8kgfS9B2Qf33ANtzo7kZA/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="KP1028 Cadastro Biométrico Localização">
+                    <p class="font-semibold text-lg">KP1028 - Cad. Biométrico Localização</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1qrEH0oEfuqkTezHui7Qbp9WGYYGfBJ-M/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="KP1028 Exportando Batidas">
+                    <p class="font-semibold text-lg">KP1028 - Exportando Batidas</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1Ohsj4NchpQNxdudmnLRe7FZ0G6H7-v7T/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="MK600 Cadastrando Novo Funcionário">
+                    <p class="font-semibold text-lg">MK600 - Cad. Novo Funcionário</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1gBAtjfAde_Gn1khEUv_uv7PnihGmgpAB/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="MK600 Biometria Funcionário Cadastrado">
+                    <p class="font-semibold text-lg">MK600 - Biometria Func. Cadastrado</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1NA79b8c3g7-TNVaCIXWMZcSeWxvrbe5R/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="MK600 Exportar Batidas">
+                    <p class="font-semibold text-lg">MK600 - Exportar Batidas</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1luF8ka-m2EDeji6FAGY3ZmYEyYEpe6Gi/view?usp=sharing" target="_blank" class="link-card block bg-primary text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="MK600 Mudar Idioma">
+                    <p class="font-semibold text-lg">MK600 - Mudar Idioma</p>
+                </a>
+            </div>
+        </section>
+        
+        <section class="mb-10 filterable-section" id="document-manuals">
+            <h2 class="text-2xl font-bold text-dark mb-6 border-b-2 border-accent pb-2 data-search-term">Manuais em Documento (PDF)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="manuais/GUIA-IMPLANTACAO-BIOMETRICA.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="GUIA-IMPLANTAÇÃO-BIOMETRIA Biometria Documento PDF">
+                    <p class="font-semibold text-lg">Guia Implantação Biometria</p>
+                </a>
+                <a href="manuais/manual_navegacao_compras.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-imprimir-contra-cheque Contra Cheque Documento PDF">
+                    <p class="font-semibold text-lg">Manual Imprimir Contra Cheque</p>
+                </a>
+                <a href="manuais/manual_navegacao_compras.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-navegacao-compras Compras Navegação Documento PDF">
+                    <p class="font-semibold text-lg">Manual Navegação Compras</p>
+                </a>
+                <a href="manuais/manual_navegacao_syslegweb.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-navegacao-pontoweb Ponto Web Navegação Documento PDF">
+                    <p class="font-semibold text-lg">Manual Navegação PontoWeb</p>
+                </a>
+                <a href="manuais/manual_navegacao_syslegweb_tablet.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-navegacao-guialegw-tablet SysLeg Guia Leg Tablet Navegação Documento PDF">
+                    <p class="font-semibold text-lg">Manual Navegação SysLegWeb (Tablet)</p>
+                </a>
+                <a href="manuais/manual_navegacao_transparencia.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-navegacao-transparencia Transparência Navegação Documento PDF">
+                    <p class="font-semibold text-lg">Manual Navegação Transparência</p>
+                </a>
+                <a href="manuais/manual_patrimonio_web.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-patrimonio-web Patrimônio Web Documento PDF">
+                    <p class="font-semibold text-lg">Manual Patrimônio Web</p>
+                </a>
+                <a href="manuais/manual_pontoweb.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-pontoweb Ponto Web Geral Documento PDF">
+                    <p class="font-semibold text-lg">Manual PontoWeb (Geral)</p>
+                </a>
+                <a href="manuais/manual_protocolo.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-portal-servidor Portal Servidor Documento PDF">
+                    <p class="font-semibold text-lg">Manual Portal do Servidor</p>
+                </a>
+                <a href="manuais//manual_protocolo.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-protocolo Protocolo Documento PDF">
+                    <p class="font-semibold text-lg">Manual E-Protocolo</p>
+                </a>
+                <a href="manuais//Manual_syslegweb_ACESSIBILIDADE.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-syslegweb-ACESSOSBILIDADE SysLegWeb Acessibilidade Documento PDF">
+                    <p class="font-semibold text-lg">Manual SysLegWeb (Acessibilidade)</p>
+                </a>
+                <a href="manuais//manual-AutLab.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-AutLab AutLab Laboratório Autenticação Documento PDF">
+                    <p class="font-semibold text-lg">Manual AutLab</p>
+                </a>
+                <a href="manuais/manual-gestor-hospitalar.pdf" target="_blank" class="link-card block bg-accent text-light p-5 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="manual-gestor-hospitalar Gestor Hospitalar Documento PDF">
+                    <p class="font-semibold text-lg">Manual Gestor Hospitalar</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="filterable-section" id="transparency-portals">
+            <h2 class="text-2xl font-bold text-dark mb-6 border-b-2 border-accent pb-2 data-search-term">Portais de Transparência (Clientes)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <a href="https://router.portaltransparencia.app.br/03547768000178" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Inst. Previdência S. João 03547768000178">
+                    <p class="font-semibold text-xl">Inst. Previdência S. João</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/08962335000100" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Inst. Previdência Jupi 08962335000100">
+                    <p class="font-semibold text-xl">Inst. Previdência Jupi</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10329226000194" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Inst. Previdência Paranatama 10329226000194">
+                    <p class="font-semibold text-xl">Inst. Previdência Paranata</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11224920000100" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Autarquia Ensino Garanhuns 11224920000100">
+                    <p class="font-semibold text-xl">Autarquia Ensino Garanhuns</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10140978000102" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Jupi - PE 10140978000102">
+                    <p class="font-semibold text-xl">Gov. Municipal Jupi - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10144426000172" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Paranatama - PE 10144426000172">
+                    <p class="font-semibold text-xl">Gov. Municipal Paranatama - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/04664996000190" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Inst. Previdência Garanhuns 04664996000190">
+                    <p class="font-semibold text-xl">Inst. Previdência Garanhuns</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10742298000169" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="AMSTT Garanhuns 10742298000169">
+                    <p class="font-semibold text-xl">AMSTT Garanhuns</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10782874000100" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Garanhuns - PE 10782874000100">
+                    <p class="font-semibold text-xl">Gov. Municipal Garanhuns - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/12048963000144" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Bom Jardim - PE 12048963000144">
+                    <p class="font-semibold text-xl">Câmara Municipal Bom Jardim - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11463213000176" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Tabira-PE 11463213000176">
+                    <p class="font-semibold text-xl">Câmara Municipal Tabira-PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11286267000103" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Lagoa do Ouro-PE 11286267000103">
+                    <p class="font-semibold text-xl">Gov. Municipal Lagoa do Ouro-PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240108000178" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Canhotinho 11240108000178">
+                    <p class="font-semibold text-xl">Câmara Municipal Canhotinho</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240975000103" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Bom Conselho 11240975000103">
+                    <p class="font-semibold text-xl">Câmara Municipal Bom Conselho</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/05624075000167" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Fundo Previdência Bom Conselho 05624075000167">
+                    <p class="font-semibold text-xl">Fundo Previdência Bom Conselho</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/01613989000171" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Jaqueira-PE 01613989000171">
+                    <p class="font-semibold text-xl">Gov. Municipal Jaqueira-PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11285954000104" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Bom Conselho-PE 11285954000104">
+                    <p class="font-semibold text-xl">Gov. Municipal Bom Conselho-PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/04997661000194" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Inst. Previdência Palmeirina 04997661000194">
+                    <p class="font-semibold text-xl">Inst. Previdência Palmeirina</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/06035005000136" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Inst. Previdência Canhotinho 06035005000136">
+                    <p class="font-semibold text-xl">Inst. Previdência Canhotinho</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10144038000191" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Palmeirina - PE 10144038000191">
+                    <p class="font-semibold text-xl">Gov. Municipal Palmeirina - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240207000150" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal São João 11240207000150">
+                    <p class="font-semibold text-xl">Câmara Municipal São João</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11358124000160" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Pref. Municipal Tuparetama 11358124000160">
+                    <p class="font-semibold text-xl">Pref. Municipal Tuparetama</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11478518000151" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Terezinha 11478518000151">
+                    <p class="font-semibold text-xl">Câmara Municipal Terezinha</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/12660494000110" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Brejão 12660494000110">
+                    <p class="font-semibold text-xl">Câmara Municipal Brejão</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11476207000153" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Ingazeira 11476207000153">
+                    <p class="font-semibold text-xl">Câmara Municipal Ingazeira</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240488000140" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Correntes 11240488000140">
+                    <p class="font-semibold text-xl">Câmara Municipal Correntes</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10106235000116" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Petrolândia - PE 10106235000116">
+                    <p class="font-semibold text-xl">Gov. Municipal Petrolândia - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11455714000100" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Saloá - PE 11455714000100">
+                    <p class="font-semibold text-xl">Gov. Municipal Saloá - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10131076000100" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Brejão - PE 10131076000100">
+                    <p class="font-semibold text-xl">Gov. Municipal Brejão - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11478534000144" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Garanhuns 11478534000144">
+                    <p class="font-semibold text-xl">Câmara Municipal Garanhuns</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/12890869000138" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Quipapá 12890869000138">
+                    <p class="font-semibold text-xl">Câmara Municipal Quipapá</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/17301662000102" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="IT Soluções Inteligentes CNPJ 17301662000102">
+                    <p class="font-semibold text-xl">IT Soluções Inteligentes (C)</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240421000106" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Capoeiras 11240421000106">
+                    <p class="font-semibold text-xl">Câmara Municipal Capoeiras</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11286366000195" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Terezinha - PE 11286366000195">
+                    <p class="font-semibold text-xl">Gov. Municipal Terezinha - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10346096000106" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Afogados Ingazeira - PE 10346096000106">
+                    <p class="font-semibold text-xl">Gov. Municipal Afogados Ingazeira - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/07905387000174" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Fundo Previdência Brejão - FUPREB 07905387000174">
+                    <p class="font-semibold text-xl">Fundo Previdência Brejão - FUPREB</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/05480417000112" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Fundo Previdência Iguaracy 05480417000112">
+                    <p class="font-semibold text-xl">Fundo Previdência Iguaracy</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11368966000100" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Iguaracy - PE 11368966000100">
+                    <p class="font-semibold text-xl">Gov. Municipal Iguaracy - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240090000104" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Paranatama 11240090000104">
+                    <p class="font-semibold text-xl">Câmara Municipal Paranatama</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/08690580000106" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Fundo Previdência Jucati 08690580000106">
+                    <p class="font-semibold text-xl">Fundo Previdência Jucati</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11479037000160" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Autarquia Educ. Afogados Ingazeira 11479037000160">
+                    <p class="font-semibold text-xl">Autarquia Educ. Afogados Ingazeira</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/08370368000153" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Fundo Previdência Saloá 08370368000153">
+                    <p class="font-semibold text-xl">Fundo Previdência Saloá</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240256000192" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Angelim 11240256000192">
+                    <p class="font-semibold text-xl">Câmara Municipal Angelim</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240967000167" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Jupi 11240967000167">
+                    <p class="font-semibold text-xl">Câmara Municipal Jupi</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10146371000130" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal São João - PE 10146371000130">
+                    <p class="font-semibold text-xl">Gov. Municipal São João - PE</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/10132777000163" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Pref. Municipal Canhotinho 10132777000163">
+                    <p class="font-semibold text-xl">Pref. Municipal Canhotinho</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/35450816000100" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Jucati 35450816000100">
+                    <p class="font-semibold text-xl">Câmara Municipal Jucati</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/11240231000199" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Câmara Municipal Saloá 11240231000199">
+                    <p class="font-semibold text-xl">Câmara Municipal Saloá</p>
+                </a>
+                <a href="https://router.portaltransparencia.app.br/35450790000191" target="_blank" class="link-card block bg-accent text-light p-6 rounded-lg shadow-md text-center hover:bg-opacity-90" data-search-term="Gov. Municipal Jucati - PE 35450790000191">
+                    <p class="font-semibold text-xl">Gov. Municipal Jucati - PE</p>
+                </a>
+            </div>
+        </section>
+
+        <footer class="text-center mt-10 text-gray-500 text-sm">
+            <p>&copy; 2024 IT Soluções Inteligentes. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        function filterLinks() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            
+            // Seleciona todos os links
+            const links = document.querySelectorAll('.link-card');
+            
+            // Seleciona todas as categorias e subcategorias para o efeito de "desaparecer"
+            const sections = document.querySelectorAll('.filterable-section');
+            const categoryTitles = document.querySelectorAll('h2, h3');
+
+            // Itera sobre todos os links e oculta/exibe
+            links.forEach(link => {
+                // Combina o texto visível e o data-search-term
+                const textValue = (link.querySelector('p').textContent || link.textContent) + " " + (link.getAttribute('data-search-term') || "");
+                
+                if (textValue.toUpperCase().indexOf(filter) > -1) {
+                    link.classList.remove('hidden-by-filter');
+                } else {
+                    link.classList.add('hidden-by-filter');
+                }
+            });
+
+            // Lógica para ocultar ou exibir seções e títulos se não houver links visíveis dentro delas
+            sections.forEach(section => {
+                // Conta quantos links visíveis existem nesta seção
+                const visibleLinks = section.querySelectorAll('.link-card:not(.hidden-by-filter)').length;
+                
+                // Se o filtro estiver vazio, exibe tudo
+                if (filter === "") {
+                    section.style.display = 'contents';
+                } 
+                // Se houver links visíveis, garante que a seção principal esteja visível
+                else if (visibleLinks > 0) {
+                     section.style.display = 'contents';
+                } 
+                // Caso contrário, oculta a seção (para não mostrar títulos vazios)
+                else {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Garante que os títulos h3 sejam ocultados se a busca for muito específica e eles não contiverem nada
+            categoryTitles.forEach(title => {
+                 // Apenas aplica a lógica aos h3 das subseções de ponto, mantendo os h2 principais.
+                if (title.tagName === 'H3') {
+                    // Encontra a div de links que segue o h3
+                    const linksContainer = title.nextElementSibling; 
+                    if (linksContainer) {
+                        const visibleLinks = linksContainer.querySelectorAll('.link-card:not(.hidden-by-filter)').length;
+                        if (filter !== "" && visibleLinks === 0) {
+                            title.style.display = 'none';
+                        } else {
+                            title.style.display = 'block';
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
